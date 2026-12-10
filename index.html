@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131c">
+<meta name="description" content="Compare four videos side by side with Quadparison Studio.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/quadparison.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/quadparison.svg">
+<title>Quadparison Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#10131c;--panel:#1a2130;--line:#303b50;--muted:#aab5c8;--accent:#93a2ff;--fg:#f4f6fb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#202b49,var(--bg) 65%);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1100px;margin:auto;padding:22px 14px 44px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(27px,5vw,40px);letter-spacing:-1px;margin:0}.sub,.hint{color:var(--muted)}.sub{margin:5px 0 18px}.panel{background:#1a2130ed;border:1px solid var(--line);border-radius:17px;padding:15px;margin:13px 0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 5px}input,select{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:#101624;color:var(--fg);font:inherit}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}button{border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#101426;font:inherit;font-weight:700}button.alt{background:#293349;color:var(--fg);border:1px solid var(--line)}button:disabled{opacity:.45}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.slot{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#070a11;min-width:0}.slothead{padding:7px 10px;color:var(--muted);font-size:13px}.frame{aspect-ratio:16/9;position:relative;background:#080b12}.frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#080b12}.empty{height:100%;display:grid;place-items:center;text-align:center;padding:12px;color:#8591a6}.hint{font-size:13px;margin:10px 1px 0}.status{min-height:20px;color:#c6d0ff;font-size:13px;margin-top:8px}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}#wm{position:fixed;z-index:20;right:16px;bottom:15px;padding:7px 11px;border-radius:7px;background:#0009;color:white;font-weight:800;font-size:19px;text-shadow:0 1px 3px #000;pointer-events:none}#wm.off{display:none}@media(max-width:620px){main{padding:16px 10px 32px}.fields{grid-template-columns:1fr}.panel{padding:12px}.grid{gap:6px}.slothead{font-size:11px;padding:6px}#wm{font-size:14px;right:9px;bottom:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Quadparison Studio</h1><span class="hint">4-video comparison</span></header>
+<p class="sub">Compare four videos at once in a 2 × 2 layout.</p>
+<section class="panel">
+<strong>YouTube videos</strong>
+<div class="fields" style="margin-top:10px">
+<div class="field"><label for="url1">Video 1 — top left</label><input id="url1" placeholder="Paste YouTube URL" inputmode="url"></div>
+<div class="field"><label for="url2">Video 2 — top right</label><input id="url2" placeholder="Paste YouTube URL" inputmode="url"></div>
+<div class="field"><label for="url3">Video 3 — bottom left</label><input id="url3" placeholder="Paste YouTube URL" inputmode="url"></div>
+<div class="field"><label for="url4">Video 4 — bottom right</label><input id="url4" placeholder="Paste YouTube URL" inputmode="url"></div>
+</div>
+<div class="actions"><button id="loadYT">Load YouTube links</button><button class="alt" id="play">Play all</button><button class="alt" id="pause">Pause all</button><button class="alt" id="clearYT">Clear</button></div>
+<div id="status" class="status" role="status"></div>
+<p class="hint">Some YouTube videos cannot be embedded due to the uploader's settings or YouTube restrictions.</p>
+</section>
+<section class="panel">
+<strong>Local video files</strong>
+<div class="fields" style="margin-top:10px">
+<div class="field"><label for="file1">Upload video 1</label><input id="file1" type="file" accept="video/*"></div>
+<div class="field"><label for="file2">Upload video 2</label><input id="file2" type="file" accept="video/*"></div>
+<div class="field"><label for="file3">Upload video 3</label><input id="file3" type="file" accept="video/*"></div>
+<div class="field"><label for="file4">Upload video 4</label><input id="file4" type="file" accept="video/*"></div>
+</div>
+<div class="actions"><button id="loadLocal">Load uploaded videos</button><button class="alt" id="clearLocal">Clear uploads</button></div>
+<p class="hint">Files play locally in your browser and are not uploaded to a server.</p>
+</section>
+<section class="panel">
+<strong>Watermark</strong>
+<div class="fields" style="margin-top:10px">
+<div class="field"><label for="wmText">Text</label><input id="wmText" value="Quadparison" maxlength="40"></div>
+<div class="field"><label for="wmPos">Position</label><select id="wmPos"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option><option value="center">Center</option></select></div>
+<div class="field"><label for="wmColor">Color</label><input id="wmColor" type="color" value="#ffffff"></div>
+<div class="field"><label for="wmOpacity">Opacity</label><input id="wmOpacity" type="range" min="10" max="100" value="90"></div>
+</div>
+<div class="actions"><button class="alt" id="toggleWM">Hide watermark</button></div>
+</section>
+<section class="panel">
+<strong>Screen recording</strong>
+<p class="hint">If this browser supports screen capture, choose a format and start recording. YouTube recordings must be stopped manually. Recording availability varies by device; iPad Safari may require the built-in iPad screen recorder instead.</p>
+<div class="fields" style="margin-top:10px">
+<div class="field"><label for="format">Format</label><select id="format"><option value="video/webm">WEBM</option><option value="video/mp4">MP4 (if supported)</option></select></div>
+<div class="field"><label>Recording status</label><div id="recStatus" class="hint">Not recording</div></div>
+</div>
+<div class="actions"><button id="startRec">Start screen recording</button><button class="alt" id="stopRec" disabled>Stop recording</button></div><div id="recMessage" class="status" aria-live="polite"></div>
+</section>
+<div class="grid" id="grid"><div class="slot"><div class="slothead">VIDEO 1</div><div class="frame" id="frame1"><div class="empty">Paste a YouTube link or upload a video</div></div></div><div class="slot"><div class="slothead">VIDEO 2</div><div class="frame" id="frame2"><div class="empty">Paste a YouTube link or upload a video</div></div></div><div class="slot"><div class="slothead">VIDEO 3</div><div class="frame" id="frame3"><div class="empty">Paste a YouTube link or upload a video</div></div></div><div class="slot"><div class="slothead">VIDEO 4</div><div class="frame" id="frame4"><div class="empty">Paste a YouTube link or upload a video</div></div></div></div>
+<footer>Quadparison Studio · Your selected local files stay on your device.</footer>
+</main>
+<div id="wm">Quadparison</div>
+<script>
+const frames=[1,2,3,4].map(n=>document.getElementById("frame"+n));let players=[null,null,null,null],types=["","","",""],urls=[null,null,null,null],wmVisible=true;
+function videoId(raw){try{const u=new URL(raw);if(u.hostname==="youtu.be")return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1]||null;}catch{}return null}
+function setStatus(s){document.getElementById("status").textContent=s}
+function clearFrame(i){if(urls[i])URL.revokeObjectURL(urls[i]);urls[i]=null;players[i]=null;types[i]="";frames[i].innerHTML='<div class="empty">Paste a YouTube link or upload a video</div>'}
+function loadYT(){let loaded=0;for(let i=0;i<4;i++){const id=videoId(document.getElementById("url"+(i+1)).value.trim());if(!id)continue;clearFrame(i);const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?enablejsapi=1&playsinline=1";f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;frames[i].replaceChildren(f);players[i]=f;types[i]="youtube";loaded++}setStatus(loaded+" YouTube video(s) loaded.")}
+function loadLocal(){let loaded=0;for(let i=0;i<4;i++){const file=document.getElementById("file"+(i+1)).files[0];if(!file)continue;clearFrame(i);const v=document.createElement("video");urls[i]=URL.createObjectURL(file);v.src=urls[i];v.controls=true;v.playsInline=true;v.preload="metadata";frames[i].replaceChildren(v);players[i]=v;types[i]="local";loaded++}setStatus(loaded+" local video(s) loaded.")}
+function ytCommand(f,func){if(f?.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func,args:[]}),"*")}
+document.getElementById("loadYT").onclick=loadYT;document.getElementById("loadLocal").onclick=loadLocal;
+document.getElementById("play").onclick=()=>players.forEach((p,i)=>{if(!p)return;if(types[i]==="local")p.play().catch(()=>{});else ytCommand(p,"playVideo")});
+document.getElementById("pause").onclick=()=>players.forEach((p,i)=>{if(!p)return;if(types[i]==="local")p.pause();else ytCommand(p,"pauseVideo")});
+document.getElementById("clearYT").onclick=()=>{for(let i=0;i<4;i++)if(types[i]==="youtube")clearFrame(i);setStatus("YouTube panels cleared.")};
+document.getElementById("clearLocal").onclick=()=>{for(let i=0;i<4;i++)if(types[i]==="local")clearFrame(i);setStatus("Local video panels cleared.")};
+const wm=document.getElementById("wm");function updateWM(){wm.textContent=document.getElementById("wmText").value||"Quadparison";wm.style.color=document.getElementById("wmColor").value;wm.style.opacity=Number(document.getElementById("wmOpacity").value)/100;const p=document.getElementById("wmPos").value;wm.style.left=p==="bl"||p==="tl"?"16px":p==="center"?"50%":"auto";wm.style.right=p==="br"||p==="tr"?"16px":"auto";wm.style.top=p==="tl"||p==="tr"?"16px":p==="center"?"50%":"auto";wm.style.bottom=p==="bl"||p==="br"?"15px":"auto";wm.style.transform=p==="center"?"translate(-50%,-50%)":"none"}
+["wmText","wmColor","wmOpacity","wmPos"].forEach(id=>document.getElementById(id).addEventListener("input",updateWM));document.getElementById("toggleWM").onclick=()=>{wmVisible=!wmVisible;wm.classList.toggle("off",!wmVisible);document.getElementById("toggleWM").textContent=wmVisible?"Hide watermark":"Show watermark"};updateWM();
+let recorder=null,stream=null,chunks=[];const recMsg=document.getElementById("recMessage");function recUI(on){document.getElementById("startRec").disabled=on;document.getElementById("stopRec").disabled=!on;document.getElementById("recStatus").textContent=on?"Recording…":"Not recording"}
+document.getElementById("startRec").onclick=async()=>{if(!navigator.mediaDevices?.getDisplayMedia||!window.MediaRecorder){recMsg.textContent="Screen recording is not supported here. Use your device's screen recorder.";return}const mime=document.getElementById("format").value;if(!MediaRecorder.isTypeSupported(mime)){recMsg.textContent=mime==="video/mp4"?"MP4 is not supported by this browser. Choose WEBM.":"Recording format unavailable.";return}try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="quadparison-recording."+(mime==="video/mp4"?"mp4":"webm");a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;recUI(false);recMsg.textContent="Recording finished. Check your downloads."};stream.getVideoTracks()[0].addEventListener("ended",()=>{if(recorder?.state!=="inactive")recorder.stop()});recorder.start(1000);recUI(true);recMsg.textContent="Recording started. Stop it when finished."}catch(e){recMsg.textContent="Screen sharing was cancelled or unavailable: "+e.message;stream?.getTracks().forEach(t=>t.stop());stream=null;recUI(false)}};
+document.getElementById("stopRec").onclick=()=>{if(recorder&&recorder.state!=="inactive")recorder.stop()};
+if("serviceWorker"in navigator&&location.protocol==="https:")window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.warn));
+</script>
+</body></html>
