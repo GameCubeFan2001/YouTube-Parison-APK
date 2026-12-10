@@ -1,0 +1,16 @@
+{
+  "id":"./",
+  "name":"Quadparison Studio",
+  "short_name":"Quadparison",
+  "description":"Compare four videos side by side in a 2 by 2 layout.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"any",
+  "background_color":"#10131c",
+  "theme_color":"#10131c",
+  "categories":["video","multimedia","utilities"],
+  "icons":[
+    {"src":"./icons/quadparison.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
